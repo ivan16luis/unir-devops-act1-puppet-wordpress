@@ -1,0 +1,35 @@
+================================================================================
+PROMPT 2: DIAGRAMA DE PROCESO Y CONVERGENCIA DE PUPPET (CICLO IDEMPOTENTE)
+Herramienta de destino: Nano Banana Pro / Midjourney / Flux Pro
+Tema: Flujo de Aprovisionamiento Declarativo de 7 Fases
+================================================================================
+
+[PROMPT PRINCIPAL EN INGLÉS - PARA GENERACIÓN CON NANO BANANA PRO]
+A sophisticated, modern horizontal infographic and technical workflow diagram displaying the automated configuration management lifecycle of Puppet, designed for executive DevOps reporting. Clean studio layout with a minimalist light grey and crisp white backdrop, subtle blueprint grid, and high-contrast typography.
+
+The infographic displays a continuous, 7-stage linear pipeline connected by glowing pulse lines, showing state validation, idempotency, and dependency management:
+
+1. STAGE 1: "APT REPO REFRESH" - Package management icon, updating system repositories via declarative exec check.
+2. STAGE 2: "WEB SERVER ENGINE (Apache 2.4)" - Apache feather logo, enabling apache2 service and activating `a2enmod rewrite`.
+3. STAGE 3: "DATABASE CLUSTER (MariaDB 10.x)" - MariaDB sea lion mascot, automated creation of `wordpress_db` and granting user privileges.
+4. STAGE 4: "RUNTIME ENVIRONMENT (PHP 8.x)" - PHP elephant logo, installing required extensions (php-mysql, curl, gd, xml, mbstring).
+5. STAGE 5: "CMS DEPLOYMENT (WordPress Core)" - WordPress blue circular logo, automated tarball extraction and dynamic `wp-config.php` generation.
+6. STAGE 6: "ZERO-TOUCH INITIALIZATION (WP-CLI)" - Terminal shell badge with WP-CLI logo, executing non-interactive core install and publishing inaugural FinTech blog post.
+7. STAGE 7: "RUBRIC VALIDATION (10/10)" - Radiant green award badge (#00b894) with checkmarks, displaying "HTTP 200 OK - CMS Active - Blog Ready".
+
+Visual Style:
+- Elegant tech enterprise aesthetic, minimalist Swiss graphic design combined with modern UI cards.
+- Rounded translucent pill cards with subtle border gradients, numbered badges (01 to 07) in UNIR cyan (#0098CD).
+- Clear dependency indicators (`require` and `notify` triggers) illustrated with micro-arrows connecting the stages.
+- Floating 3D official tech icons with metallic and glass sheen.
+- Hyper-clean typography, professional vector illustration style, perfectly balanced negative space, 8k resolution, photorealistic studio lighting.
+
+--ar 16:9 --stylize 200 --quality 2
+
+================================================================================
+[EXPLICACIÓN TÉCNICA DEL DIAGRAMA PARA EL INFORME]
+Este diagrama de proceso detalla la máquina de estados gestionada por Puppet:
+- Idempotencia: Cada recurso valida su condición previa (`unless`, `creates`) antes de ejecutar cualquier cambio. Si el estado actual coincide con el deseado, Puppet no realiza ninguna acción redundante.
+- Grafos de Dependencia (DAG): La directiva `require` impone una secuencia determinista estricta (Apache no arranca sin PHP, la base de datos no se inyecta sin MariaDB, y WP-CLI no inicializa el blog sin `wp-config.php`).
+- Notificaciones Reactivas: La directiva `notify` desencadena reinicios controlados de servicios solo cuando los archivos de configuración asociados sufren modificaciones.
+================================================================================
