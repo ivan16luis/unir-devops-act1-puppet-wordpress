@@ -119,8 +119,11 @@ exec { 'extract-wordpress':
 # Configuración de wp-config.php con soporte multi-entorno dinámico
 file { "${wp_root}/wp-config.php":
   ensure  => file,
-  content => @("CONFIG"/L)
-<?php
+  owner   => 'www-data',
+  group   => 'www-data',
+  mode    => '0644',
+  require => Exec['extract-wordpress'],
+  content => "<?php
 /**
  * Configuración de WordPress generada automáticamente por Puppet.
  * Proyecto: FinTech Solutions - UNIR DevOps Actividad 1
@@ -158,11 +161,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once ABSPATH . 'wp-settings.php';
-| - CONFIG
-  owner   => 'www-data',
-  group   => 'www-data',
-  mode    => '0644',
-  require => Exec['extract-wordpress'],
+",
 }
 
 # Permisos del árbol de directorios de WordPress
