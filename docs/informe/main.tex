@@ -1,0 +1,34 @@
+% Informe Actividad 1 — Instalación completa de WordPress con Puppet
+% Build: make   (LuaLaTeX; see Makefile)
+\documentclass[10pt,a4paper]{article}
+\usepackage{unir-style}
+\usepackage{cards}
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{referencias.bib}
+\newcommand{\repo}{https://github.com/ivan16luis/unir-devops-act1-puppet-wordpress}
+\newcommand{\src}{build/src}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{slate900} Actividad 1 · Instalación completa de WordPress con Puppet}\\[4pt]
+  {\small\color{slate500} Caso práctico: \textbf{FinTech Solutions, S.A.} · Proveedor: \textbf{TechOps Solutions}}\\[3pt]
+  {\small {\color{cGitHub}\simpleicon{github}}\ \href{\repo}{\ttfamily github.com/ivan16luis/unir-devops-act1-puppet-wordpress}}
+\end{center}
+
+\input{sections/01-introduccion}
+\input{sections/02-arquitectura}
+\input{sections/03-aprovisionamiento}
+\input{sections/04-zero-touch}
+\input{sections/05-validacion}
+\input{sections/06-conclusiones}
+
+% APA 7: reference list starts on a new page; ragged right avoids stretched URLs/DOIs
+\clearpage
+\begingroup\raggedright
+\setlength{\bibitemsep}{4pt}
+\printbibliography[title={Referencias}, heading=bibnumbered]
+\endgroup
+
+\end{document}

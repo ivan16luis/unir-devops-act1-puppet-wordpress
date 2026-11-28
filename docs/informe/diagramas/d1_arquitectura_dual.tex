@@ -1,0 +1,96 @@
+% D1 — Dual architecture: same Puppet manifest, two runtimes (Adapter pattern)
+% Build: lualatex d1_arquitectura_dual.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[sfdefault]{roboto}
+\usepackage{tech-icons}
+
+% Stack layer: #1 icon, #2 title, #3 detail
+\newcommand{\stacklayer}[3]{{\large #1}\hspace{5pt}\parbox[c]{3.4cm}{\textbf{#2}\\[-1pt]{\scriptsize\color{slate500}#3}}}
+
+\begin{document}
+\begin{tikzpicture}[node distance=2.5mm]
+
+% ================= LEFT: LOCAL (Vagrant + VirtualBox) =================
+\node[box, minimum width=4.6cm] (hostL) at (2.8,0)
+  {{\Large\faLaptop}\hspace{4pt}{\Large\iconVagrant}\\[1pt]
+   \textbf{Host del evaluador}\\{\scriptsize\ttfamily vagrant up}};
+
+\node[box, minimum width=4.6cm, below=5mm of hostL] (vmL)
+  {{\large\iconVirtualBox}\hspace{4pt}\textbf{VM VirtualBox}\\
+   {\scriptsize\ttfamily ubuntu/jammy64 · 2 vCPU · 2 GB}};
+
+\node[layer, below=6mm of vmL] (wpL) {\stacklayer{\iconWordPress}{WordPress + WP-CLI}{/var/www/html}};
+\node[layer, below=of wpL]  (phpL) {\stacklayer{\iconPHP}{PHP 8.1}{php-mysql · gd · xml · mbstring}};
+\node[layer, below=of phpL] (apL)  {\stacklayer{\iconApache}{Apache 2.4}{mod\_rewrite · :80}};
+\node[layer, below=of apL]  (dbL)  {\stacklayer{\iconMariaDB}{MariaDB}{wordpress\_db}};
+
+\begin{scope}[on background layer]
+  \node[zone=cUbuntu, fill=cUbuntu!4, fit=(wpL)(dbL)] (osL) {};
+\end{scope}
+\node[zonelabel=cUbuntu, anchor=south east] at (osL.north east) {\iconUbuntu\ Ubuntu 22.04 LTS};
+
+\node[box, draw=okGreen, line width=0.8pt, below=7mm of osL, minimum width=4.6cm] (epL)
+  {{\faGlobe}\hspace{3pt}\textbf{\ttfamily http://localhost:8080}\\
+   {\scriptsize forwarded\_port 80$\rightarrow$8080 · auto\_correct}};
+
+\draw[flow, draw=cVagrant] (hostL) -- node[edgelabel, right=2pt, fill=none]{provider} (vmL);
+\draw[flow, draw=slate400] (vmL) -- (osL.north -| vmL);
+\draw[okflow] (osL) -- (epL);
+
+\begin{scope}[on background layer]
+  \node[zone=cVagrant, fill=cVagrant!3, fit=(hostL)(epL), inner sep=10pt] (zL) {};
+\end{scope}
+\node[zonelabel=cVagrant] at (zL.north west) {ENTORNO LOCAL · EVALUACIÓN};
+
+% ================= RIGHT: CLOUD (GitHub Codespaces) =================
+\node[box, minimum width=4.6cm] (hostR) at (14.2,0)
+  {{\Large\faChrome}\hspace{4pt}{\Large\iconGitHub}\\[1pt]
+   \textbf{Navegador}\\{\scriptsize\ttfamily Code › Create codespace}};
+
+\node[box, minimum width=4.6cm, below=5mm of hostR] (vmR)
+  {{\large\faCube}\hspace{4pt}\textbf{Dev Container Codespaces}\\
+   {\scriptsize\ttfamily devcontainers/base:ubuntu-22.04}};
+
+\node[layer, below=6mm of vmR] (wpR) {\stacklayer{\iconWordPress}{WordPress + WP-CLI}{/var/www/html}};
+\node[layer, below=of wpR]  (phpR) {\stacklayer{\iconPHP}{PHP 8.1}{php-mysql · gd · xml · mbstring}};
+\node[layer, below=of phpR] (apR)  {\stacklayer{\iconApache}{Apache 2.4}{mod\_rewrite · :80}};
+\node[layer, below=of apR]  (dbR)  {\stacklayer{\iconMariaDB}{MariaDB}{wordpress\_db}};
+
+\begin{scope}[on background layer]
+  \node[zone=cUbuntu, fill=cUbuntu!4, fit=(wpR)(dbR)] (osR) {};
+\end{scope}
+\node[zonelabel=cUbuntu, anchor=south east] at (osR.north east) {\iconUbuntu\ Ubuntu 22.04 LTS};
+
+\node[box, draw=okGreen, line width=0.8pt, below=7mm of osR, minimum width=4.6cm] (epR)
+  {{\color{secAmber}\faLock}\hspace{3pt}\textbf{\ttfamily https://<codespace>-80.app.github.dev}\\
+   {\scriptsize forwardPorts [80] · TLS en el edge de GitHub}};
+
+\draw[flow, draw=cGitHub] (hostR) -- node[edgelabel, left=2pt, fill=none]{1 clic} (vmR);
+\draw[flow, draw=slate400] (vmR) -- (osR.north -| vmR);
+\draw[okflow] (osR) -- (epR);
+
+\begin{scope}[on background layer]
+  \node[zone=cGitHub, fill=slate50, fit=(hostR)(epR), inner sep=10pt] (zR) {};
+\end{scope}
+\node[zonelabel=cGitHub] at (zR.north west) {ENTORNO CLOUD · DESARROLLO};
+
+% ================= CENTER: Single Source of Truth =================
+\node[box, draw=cPuppet, line width=1.2pt, fill=cPuppet!8, minimum width=3.3cm,
+      inner sep=6pt] (pp) at ($(osL.east)!0.5!(osR.west)$)
+  {{\fontsize{26}{26}\selectfont\iconPuppet}\\[4pt]
+   \textbf{\ttfamily site.pp}\\[1pt]
+   {\scriptsize Puppet DSL · declarativo}\\[3pt]
+   {\scriptsize\color{slate500}18 recursos declarados}\\
+   {\scriptsize\color{slate500}package · service · exec · file}};
+\node[font=\scriptsize\bfseries, text=cPuppet!70!black, above=2pt of pp] {SINGLE SOURCE OF TRUTH};
+
+\draw[flow, line width=1.4pt] (pp.west) -- node[edgelabel, above=3pt, fill=none]
+  {provision\\"puppet"} node[edgelabel, below=3pt, fill=none, font=\tiny\ttfamily, text=slate500]{Vagrantfile} (osL.east);
+\draw[flow, line width=1.4pt] (pp.east) -- node[edgelabel, above=3pt, fill=none]
+  {puppet\\apply} node[edgelabel, below=3pt, fill=none, font=\tiny\ttfamily, text=slate500]{deploy-cloud.sh} (osR.east -| osR.west);
+
+% Adapter pattern caption
+\node[font=\scriptsize, text=slate500, align=center, below=4mm of pp] {Patrón \textbf{Adapter}:\\misma receta,\\dos \emph{runtimes}};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,35 @@
+\section{Validación empírica}
+
+El cumplimiento de la rúbrica se comprueba automáticamente con \texttt{scripts/test-rubric.sh}. El script solicita la URL desplegada y puntúa cada criterio a partir de evidencias observables: el código HTTP y el contenido del DOM. Es una prueba de aceptación automatizada, que \textcite{humble2010cd} sitúan como etapa obligatoria de todo \emph{pipeline} de despliegue.
+
+\codecard{\iconBash}{scripts/test-rubric.sh}{bash}{\src/test-rubric.sh}{28-33,43-47,55-59,71-84}
+\begin{analisis}
+\begin{itemize}
+  \item \textbf{Criterio 1 (5 pts):} la URL responde con HTTP 200 (o redirección 301/302).
+  \item \textbf{Criterio 2 (3 pts):} el HTML contiene firmas de WordPress (\texttt{wp-content}, \texttt{wp-includes}).
+  \item \textbf{Criterio 3 (2 pts):} no hay referencias a \texttt{install.php} y aparece el contenido del primer blog.
+\end{itemize}
+\end{analisis}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{diagramas/f5_terminal_anotado.pdf}
+  \caption{Ejecución real de \texttt{deploy-cloud.sh} en GitHub Codespaces, con la validación de la rúbrica.}\label{fig:f5}
+\end{figure}
+\vspace{-4pt}
+\newcommand{\evb}[2]{\tikz[baseline=-0.6ex]\node[circle,fill=#1,text=white,font=\tiny\bfseries,inner sep=1pt,minimum size=9pt]{#2};}
+{\small
+\begin{itemize}[leftmargin=18pt, labelsep=6pt]
+  \item[\evb{unirCyan}{1}] Invocación del despliegue cloud desde la raíz del repositorio.
+  \item[\evb{cPuppet}{2}] Puppet 5.5.22 compila el catálogo de \texttt{site.pp} en 0{,}39\,s.
+  \item[\evb{secAmber}{3}] Solo cambian 4 recursos (\texttt{apt-update}, los servicios \texttt{mariadb} y \texttt{apache2}, que pasan de \texttt{stopped} a \texttt{running}, y \texttt{download-wordpress}). Los demás ya estaban en el estado deseado. Catálogo aplicado en 19{,}92\,s.
+  \item[\evb{cWordPress}{4}] \texttt{customize-portal.sh} actualiza la portada existente (ID 6) en lugar de crear otra.
+  \item[\evb{okGreen}{5}] Los tres criterios oficiales, superados.
+  \item[\evb{okGreen}{6}] Puntuación final: \textbf{10/10}.
+\end{itemize}}
+
+La Figura~\ref{fig:f6} muestra el portal completo, tal como lo ve el navegador. Cada elemento visible se relaciona con el recurso o script que lo genera.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.93\linewidth]{diagramas/f6_portal_anotado.pdf}
+  \caption{Portal de FinTech Solutions en servicio, sin asistente \texttt{install.php}, con trazabilidad de cada elemento hasta su recurso Puppet.}\label{fig:f6}
+\end{figure}

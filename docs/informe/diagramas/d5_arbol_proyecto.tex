@@ -1,0 +1,43 @@
+% D5 — Repository tree with per-file technology icons and purpose
+\documentclass[border=4pt]{standalone}
+\usepackage[sfdefault]{roboto}
+\usepackage{tech-icons}
+\usepackage[edges]{forest}
+\newcommand{\fdir}{\textcolor{unirCyan}{\faFolder}}
+\newcommand{\ffile}{\textcolor{slate500}{\faFile*}}
+\newcommand{\why}[1]{\hfill{\scriptsize\color{slate500}#1}}
+\begin{document}
+\begin{forest}
+  for tree={
+    font=\small, grow'=0, child anchor=west, parent anchor=south, anchor=west,
+    calign=first, inner xsep=2pt, inner ysep=1.2pt,
+    edge={slate400, line width=0.5pt},
+    edge path={\noexpand\path[\forestoption{edge}] (!u.south west) +(7.5pt,0) |- node[fill,inner sep=1.0pt] {} (.child anchor)\forestoption{edge label};},
+    before typesetting nodes={if n=1{insert before={[,phantom]}}{}},
+    fit=band, before computing xy={l=16pt},
+    text width=13.2cm,
+  }
+[{\fdir\ \textbf{\ttfamily unir-devops-act1-puppet-wordpress/}}\why{github.com/ivan16luis}
+  [{\fdir\ \ttfamily .devcontainer/}
+    [{\faCube\ \ttfamily devcontainer.json}\why{Codespaces 1 clic · imagen ubuntu-22.04 · forwardPorts 80}]
+  ]
+  [{\iconRuby\ \ttfamily\bfseries Vagrantfile}\why{VM jammy64 · 8080$\rightarrow$80 · DHCP · provisioners shell + puppet}]
+  [{\fdir\ \ttfamily puppet/}
+    [{\fdir\ \ttfamily manifests/}
+      [{\iconPuppet\ \ttfamily\bfseries site.pp}\why{\textbf{SSoT}: 18 recursos · LAMP + WordPress + WP-CLI}]
+    ]
+    [{\fdir\ \ttfamily templates/}
+      [{\ffile\ \ttfamily vhost.conf.erb · wp-config.php.erb}\why{plantillas ERB (evolución prevista)}]
+    ]
+  ]
+  [{\fdir\ \ttfamily scripts/}
+    [{\iconBash\ \ttfamily deploy-local.sh}\why{\texttt{vagrant up} + validación}]
+    [{\iconBash\ \ttfamily deploy-cloud.sh}\why{instala Puppet · \texttt{puppet apply} · validación}]
+    [{\iconBash\ \ttfamily\bfseries test-rubric.sh}\why{HTTP + DOM $\Rightarrow$ puntuación 0–10}]
+    [{\iconBash\ \ttfamily customize-portal.sh}\why{portada corporativa vía WP-CLI}]
+  ]
+  [{\fdir\ \ttfamily docs/}\why{informe + capturas de evidencia}]
+  [{\faMarkdown\ \ttfamily README.md}\why{guía de despliegue local y cloud}]
+]
+\end{forest}
+\end{document}

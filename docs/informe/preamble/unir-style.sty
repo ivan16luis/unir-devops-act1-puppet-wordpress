@@ -1,0 +1,73 @@
+% unir-style.sty — UNIR "Actividades" layout: geometry, 3-column header, footer, typography
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{unir-style}[2026/11/28 UNIR activity layout]
+\RequirePackage{tech-icons}
+\RequirePackage[a4paper, top=2.5cm, bottom=2.5cm, left=3.25cm, right=3.25cm,
+                headheight=36pt, headsep=14pt, footskip=28pt]{geometry}
+\RequirePackage[sfdefault]{roboto}
+\RequirePackage[scale=0.88]{roboto-mono}
+\RequirePackage[spanish, es-noshorthands]{babel}
+\RequirePackage{setspace}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{tabularx}
+\RequirePackage{colortbl}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage[font=small, labelfont={bf,color=unirCyan}, labelsep=period, skip=6pt]{caption}
+\RequirePackage{enumitem}
+\RequirePackage{microtype}
+\RequirePackage[hidelinks]{hyperref}
+
+\setstretch{1.2}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt, topsep=3pt, leftmargin=14pt}
+\AtBeginDocument{\renewcommand{\figurename}{Figura}}
+
+% --- Activity metadata ---
+\newcommand*{\asignatura}{Herramientas de Automatización de Despliegues (MUDEVOPS 04)}
+\newcommand*{\apellidos}{Espín Herrera}
+\newcommand*{\nombre}{Luis Iván}
+\newcommand*{\fecha}{Noviembre 2026}
+
+% --- Header: TablaUNIR30 (32% / 45% / 23%) ---
+\newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\unirheader}{%
+  \arrayrulecolor{unirCyan}\setlength{\arrayrulewidth}{0.8pt}%
+  \renewcommand{\arraystretch}{1.25}%
+  \footnotesize
+  \begin{tabular}{|Y{0.29\textwidth}|Y{0.41\textwidth}|Y{0.20\textwidth}|}
+    \hline
+    \rowcolor{unirLight}\textbf{Asignatura} & \textbf{Datos del alumno} & \textbf{Fecha} \\ \hline
+    \asignatura & Apellidos: \apellidos \newline Nombre: \nombre & \fecha \\ \hline
+  \end{tabular}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\unirheader}
+\fancyfoot[L]{\scriptsize\color{slate500}© Universidad Internacional de La Rioja (UNIR) – Actividades}
+\fancyfoot[R]{\scriptsize\color{slate500}Página \thepage\ de \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{{\color{unirCyan}\hrule width\headwidth height\footrulewidth}\vskip\footruleskip}
+\setlength{\headheight}{48pt}
+
+% --- Section styling ---
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+% Avoid orphan headings at page bottom
+\pretocmd{\section}{\Needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\titleformat{\section}{\large\bfseries\color{slate900}}{\color{unirCyan}\thesection.}{6pt}{}[{\color{unirCyan}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate900}}{\color{unirCyan}\thesubsection}{6pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+% Full-width figure from diagramas/ (vector PDF, aspect ratio preserved)
+\newcommand{\diagram}[3][\linewidth]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=#1]{diagramas/#2.pdf}
+    \caption{#3}\label{fig:#2}
+  \end{figure}}
+\endinput

@@ -1,0 +1,118 @@
+% D2 — Real dependency graph (DAG) of puppet/manifests/site.pp, grouped in 7 phases
+% Build: lualatex d2_dag_puppet.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[sfdefault]{roboto}
+\usepackage{tech-icons}
+
+\definecolor{tPackage}{HTML}{0098CD}
+\definecolor{tService}{HTML}{00B894}
+\definecolor{tExec}{HTML}{E67E22}
+\definecolor{tFile}{HTML}{8E44AD}
+
+% Resource node content: #1 type color, #2 type, #3 title, #4 guard (empty = none)
+\newcommand{\res}[4]{%
+  {\tiny\bfseries\color{#1}\MakeUppercase{#2}}\\[-1pt]
+  {\scriptsize\ttfamily\bfseries #3}%
+  \ifx&#4&\else\\[1pt]{\tiny\color{secAmber!80!black}\faShield*\,\ttfamily #4}\fi}
+\newcommand{\extra}[1]{\\[1pt]{\tiny\color{slate500}\ttfamily + #1}}
+
+\tikzset{
+  res/.style={draw=#1, line width=0.7pt, fill=white, rounded corners=2.5pt,
+              minimum width=2.9cm, minimum height=0.95cm, align=center, inner sep=2.5pt},
+  req/.style={-{Stealth[length=4pt]}, line width=0.7pt, draw=slate900!70},
+  ntf/.style={-{Stealth[length=4pt]}, line width=0.7pt, dashed, draw=tService!80!black},
+  band/.style={fill=#1, draw=none},
+  phase/.style={anchor=west, align=left, font=\footnotesize, text width=2.55cm},
+}
+\newcommand{\phaselabel}[4]{% #1 y, #2 number, #3 icon, #4 title
+  \node[phase] at (0.15,#1) {{\Large\bfseries\color{unirCyan}#2}\hspace{4pt}{\large #3}\\[-1pt]\textbf{#4}};}
+
+\begin{document}
+\begin{tikzpicture}
+\def\cA{4.6}\def\cB{7.9}\def\cC{11.2}\def\cD{14.5}
+\def\rA{0}\def\rB{-1.6}\def\rC{-3.2}\def\rD{-4.8}\def\rE{-6.4}\def\rF{-8.75}\def\rG{-11.0}
+
+% ---- phase bands ----
+\foreach \y/\h/\c in {\rA/0.7/slate50, \rB/0.8/white, \rC/0.8/slate50, \rD/0.8/white,
+                      \rE/0.8/slate50, \rF/1.45/white, \rG/0.75/okGreen!6}
+  \fill[\c] (0,\y+\h) rectangle (16.3,\y-\h);
+\draw[slate200] (2.8,\rA+0.7) -- (2.75,\rG-0.75);
+
+\phaselabel{\rA}{01}{\faSync*}{APT}
+\phaselabel{\rB}{02}{\iconApache}{Apache 2.4}
+\phaselabel{\rC}{03}{\iconMariaDB}{MariaDB}
+\phaselabel{\rD}{04}{\iconPHP}{PHP + utilidades}
+\phaselabel{\rE}{05}{\iconWordPress}{WordPress core}
+\phaselabel{\rF}{06}{\faTerminal}{Zero-Touch WP-CLI}
+\phaselabel{\rG}{07}{\iconBash}{Validación}
+
+% ---- 01 ----
+\node[res=tExec] (apt) at (\cA,\rA) {\res{tExec}{exec}{apt-update}{unless: stamp < 60 min}};
+% ---- 02 ----
+\node[res=tPackage] (pApache) at (\cA,\rB) {\res{tPackage}{package}{apache2}{}};
+\node[res=tExec]    (rewrite) at (\cB,\rB) {\res{tExec}{exec}{a2enmod-rewrite}{unless: rewrite\_module}};
+\node[res=tService] (sApache) at (\cC,\rB) {\res{tService}{service}{apache2}{}};
+% ---- 03 ----
+\node[res=tPackage] (pMaria)  at (\cA,\rC) {\res{tPackage}{package}{mariadb-server}{}};
+\node[res=tService] (sMaria)  at (\cB,\rC) {\res{tService}{service}{mariadb}{}};
+\node[res=tExec]    (db)      at (\cC,\rC) {\res{tExec}{exec}{create-wordpress-db}{unless: SHOW DATABASES}};
+% ---- 04 ----
+\node[res=tPackage] (pPhp)    at (\cA,\rD) {\res{tPackage}{package}{\$php\_packages}{}\\[0pt]{\tiny\color{slate500}10 paquetes php-*}};
+\node[res=tPackage] (pUtil)   at (\cD,\rD) {\res{tPackage}{package}{\$util\_packages}{}\\[0pt]{\tiny\color{slate500}curl · tar · gzip}};
+% ---- 05 (right to left) ----
+\node[res=tExec]    (dl)      at (\cD,\rE) {\res{tExec}{exec}{download-wordpress}{creates: /tmp/*.tar.gz}};
+\node[res=tExec]    (ex)      at (\cC,\rE) {\res{tExec}{exec}{extract-wordpress}{creates: wp-settings.php}\extra{Package[apache2]}};
+\node[res=tFile]    (cfg)     at (\cB,\rE) {\res{tFile}{file}{wp-config.php}{}\\[0pt]{\tiny\color{slate500}HTTP\_HOST dinámico}};
+\node[res=tFile]    (root)    at (\cA,\rE) {\res{tFile}{file}{/var/www/html}{}\\[0pt]{\tiny\color{slate500}owner www-data}};
+% ---- 06 (right to left) ----
+\node[res=tExec]    (cli)     at (\cD,\rF) {\res{tExec}{exec}{install-wp-cli}{creates: /usr/local/bin/wp}\extra{Package[php]}};
+\node[res=tExec, minimum height=1.5cm] (core) at (\cC,\rF)
+  {\res{tExec}{exec}{wp-core-install}{unless: core is-installed}\extra{create-wordpress-db}\extra{Service[apache2|mariadb]}};
+\node[res=tExec]    (post)    at (\cB,\rF+0.72) {\res{tExec}{exec}{wp-create-first-post}{unless: post list}};
+\node[res=tExec]    (tag)     at (\cB,\rF-0.72) {\res{tExec}{exec}{wp-update-tagline}{unless: option get}};
+\node[res=tExec]    (home)    at (\cA,\rF) {\res{tExec}{exec}{wp-customize-homepage}{unless: page "Inicio"}};
+% ---- 07 ----
+\node[res=cBash, minimum width=6.2cm] (test) at ($(\cA,\rG)!0.5!(\cB,\rG)$)
+  {{\tiny\bfseries\color{cBash}SCRIPT}\\[-1pt]{\scriptsize\ttfamily\bfseries scripts/test-rubric.sh}\\[1pt]
+   {\tiny\color{slate500}curl \$TARGET\_URL · grep DOM · sin install.php}};
+\node[res=okGreen, fill=okGreen!12, minimum width=6.2cm, line width=1pt] (ok) at ($(\cC,\rG)!0.5!(\cD,\rG)$)
+  {{\color{okGreen!70!black}\faCheckCircle}\ \textbf{HTTP 200 · 5 + 3 + 2 = 10/10}\\[0pt]
+   {\tiny\color{slate500}Criterio 1 Apache · Criterio 2 WordPress · Criterio 3 blog activo}};
+
+% ---- require edges ----
+\draw[req] (apt.west) -- (2.98,\rA) coordinate (trunk) |- (pPhp.west);
+\draw[req] (trunk |- pApache) -- (pApache.west);
+\draw[req] (trunk |- pMaria) -- (pMaria.west);
+\draw[req] (apt.east) -| (pUtil.north);
+\draw[req] (pApache) -- (rewrite);
+\draw[req] (pApache.north) to[bend left=14] (sApache.north);
+\draw[req] (pMaria) -- (sMaria);
+\draw[req] (sMaria) -- (db);
+\draw[req] (pMaria.south) to[bend right=14] (db.south);
+\draw[req] (pUtil) -- (dl);
+\draw[req] (dl) -- (ex);
+\draw[req] (ex) -- (cfg);
+\draw[req] (ex.north) to[bend right=12] (root.north);
+\draw[req] (pUtil.east) -- ++(0.35,0) |- (cli.east);
+\draw[req] (cli) -- (core);
+\draw[req] (cfg.south) -- ++(0,-0.22) -| ([xshift=-6mm]core.north);
+\draw[req] (core) -- (post.east);
+\draw[req] (core) -- (tag.east);
+\draw[req] (post.west) -- (home);
+\draw[req] (tag.west) -- (home);
+\draw[req, dashed, draw=slate400] (home.south) -- node[right, font=\tiny\ttfamily, text=slate500]{deploy-*.sh} (home.south |- test.north);
+\draw[-{Stealth[length=5pt]}, line width=1pt, draw=okGreen] (test) -- (ok);
+
+% ---- notify edges ----
+\draw[ntf] (rewrite) -- node[above, font=\tiny\ttfamily, text=tService!70!black]{notify} (sApache);
+\draw[ntf] (pPhp.east) -- (12.85,\rD) |- node[pos=0.25, right, font=\tiny\ttfamily, text=tService!70!black]{notify} (sApache.east);
+
+% ---- legend ----
+\begin{scope}[shift={(3.0,\rG-1.35)}, font=\scriptsize]
+  \draw[req] (0,0) -- (0.7,0); \node[anchor=west] at (0.75,0) {\ttfamily require};
+  \draw[ntf] (2.4,0) -- (3.1,0); \node[anchor=west] at (3.15,0) {\ttfamily notify};
+  \node[anchor=west] at (4.6,0) {{\color{secAmber!80!black}\faShield*}\ guarda de idempotencia (\texttt{unless}/\texttt{creates})};
+  \node[anchor=west] at (10.6,0) {\textcolor{tPackage}{\textbf{package}} · \textcolor{tService}{\textbf{service}} · \textcolor{tExec}{\textbf{exec}} · \textcolor{tFile}{\textbf{file}}};
+\end{scope}
+\end{tikzpicture}
+\end{document}

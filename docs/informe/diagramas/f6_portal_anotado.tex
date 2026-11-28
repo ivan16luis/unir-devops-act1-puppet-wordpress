@@ -1,0 +1,41 @@
+% F6 — Full WordPress portal (real capture) annotated: each visible element -> Puppet resource that produced it
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[sfdefault]{roboto}
+\usepackage{tech-icons}
+\tikzset{
+  hl/.style={draw=#1, line width=1pt, rounded corners=2pt, fill=#1, fill opacity=0.08},
+  badge/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=1.2pt, minimum size=11pt},
+  item/.style={anchor=north west, text width=8.0cm, align=left, font=\footnotesize, inner sep=0pt},
+}
+\newcommand{\callout}[4]{%
+  \draw[hl=#1] (#3) rectangle (#4);
+  \node[badge=#1, anchor=west, xshift=1.5pt] at ($(#4)!0.5!(#4 |- #3)$) {#2};}
+% \legend{y}{color}{num}{title}{detail}
+\newcommand{\legenditem}[5]{%
+  \node[badge=#2, anchor=north west] at (7.3,#1) {#3};
+  \node[item] at (7.9,#1-0.02) {\textbf{#4}\\[1pt]{\scriptsize\color{slate500}#5}};}
+\begin{document}
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0, draw=slate400] (img) at (0,0)
+  {\includegraphics[width=6.4cm]{../../capturas/wordpress_fullpage.png}};
+\begin{scope}[x={(img.south east)}, y={(img.north west)}]
+  \callout{unirCyan}{1}{0.03,0.974}{0.43,0.996}
+  \callout{cPuppet}{2}{0.24,0.872}{0.67,0.908}
+  \callout{cApache}{3}{0.24,0.677}{0.76,0.723}
+  \callout{cWordPress}{4}{0.22,0.240}{0.78,0.313}
+  \callout{secAmber}{5}{0.03,0.126}{0.38,0.148}
+  \callout{okGreen}{6}{0.025,0.018}{0.97,0.040}
+\end{scope}
+
+\node[anchor=north west, font=\small\bfseries, text=slate900] at (7.3,10.55) {Trazabilidad: elemento visible $\rightarrow$ recurso que lo genera};
+\legenditem{9.85}{unirCyan}{1}{Título del sitio}{\ttfamily exec[wp-core-install] · wp core install --title}
+\legenditem{8.55}{cPuppet}{2}{Portada corporativa «Inicio – FinTech Solutions»}{\ttfamily exec[wp-customize-homepage] → customize-portal.sh}
+\legenditem{7.25}{cApache}{3}{Badges de la pila (contenido de customize-portal.sh)}{Describen lo declarado en {\ttfamily service[apache2] · service[mariadb] · package[\$php\_packages]}}
+\legenditem{5.95}{cWordPress}{4}{Enlace al primer artículo publicado (Criterio 3)}{\ttfamily exec[wp-create-first-post] · --post\_status=publish}
+\legenditem{4.65}{secAmber}{5}{Lema del sitio en el pie}{\ttfamily exec[wp-update-tagline] · option update blogdescription}
+\legenditem{3.35}{okGreen}{6}{Tema Twenty Twenty-Five servido por WordPress}{Respuesta HTTP 200 sin redirección a \texttt{wp-admin/install.php} (Criterios 2 y 3)}
+
+\node[anchor=north west, text width=8.6cm, font=\scriptsize, text=slate500, align=left] at (7.3,1.85)
+  {{\color{okGreen!80!black}\faCheckCircle}\ Ningún elemento de la página se configuró a mano: lo que no es contenido por defecto de WordPress procede de un recurso declarado en \texttt{site.pp} o de un script invocado por él.};
+\end{tikzpicture}
+\end{document}

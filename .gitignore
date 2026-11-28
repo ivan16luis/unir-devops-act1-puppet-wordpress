@@ -13,3 +13,9 @@ Thumbs.db
 
 # Temporary test outputs
 *.tmp
+
+# LaTeX report build artifacts (docs/informe)
+docs/informe/build/
+*.aux
+*.fls
+*.fdb_latexmk

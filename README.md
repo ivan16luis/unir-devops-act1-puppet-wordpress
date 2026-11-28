@@ -31,8 +31,13 @@ unir-devops-act1-puppet-wordpress/
 │   ├── deploy-cloud.sh           # Despliegue automatizado en GitHub Codespaces
 │   └── test-rubric.sh            # Validador automático de la rúbrica (10/10)
 ├── docs/
-│   ├── capturas/                 # Evidencias visuales de despliegue
-│   └── informe_actividad1.md     # Plantilla de informe oficial de la UNIR
+│   ├── informe_actividad1.pdf    # Informe final de la actividad (entregable)
+│   ├── capturas/                 # Capturas reales: despliegue en Codespaces y portal
+│   └── informe/                  # Fuente LaTeX reproducible del informe
+│       ├── main.tex · Makefile · referencias.bib (APA 7)
+│       ├── preamble/             # Estilo UNIR, cards de código, iconos tecnológicos
+│       ├── sections/             # Contenido por secciones
+│       └── diagramas/            # Diagramas TikZ con logos oficiales (.tex + .pdf)
 └── README.md
 ```
 
@@ -97,4 +102,17 @@ unir-devops-act1-puppet-wordpress/
 | **Criterio 1: Apache instalado y arrancado** | 5.0 (50%) | Puppet asegura el paquete `apache2`, servicio activo en el arranque y módulo `rewrite`. |
 | **Criterio 2: WordPress instalado** | 3.0 (30%) | Instalación de MariaDB, PHP y librerías, descarga del core oficial y archivo `wp-config.php`. |
 | **Criterio 3: Configuración inicial completa** | 2.0 (20%) | **WP-CLI** crea las tablas, las opciones del sitio y publica el primer blog automáticamente sin pantalla de instalación. |
+
+---
+
+## 📄 Informe de la Actividad
+
+El informe final está en [`docs/informe_actividad1.pdf`](docs/informe_actividad1.pdf). Se genera con LuaLaTeX a partir de `docs/informe/`. Los fragmentos de código se leen directamente de los ficheros del repositorio, con las credenciales enmascaradas:
+
+```bash
+cd docs/informe
+make        # compila diagramas + informe y ejecuta las verificaciones (make check)
+```
+
+Requisitos: TeX Live 2025 (`lualatex`, `biber`, `latexmk`) y `poppler` (`pdfinfo`, `pdftotext`, `pdffonts`).
 

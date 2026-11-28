@@ -1,0 +1,17 @@
+\section{Conclusiones y siguientes pasos}
+
+\begin{enumerate}
+  \item \textbf{Sin deriva de configuración.} Ante un entorno parcialmente desviado, Puppet corrige solo lo necesario (4 de 18 recursos, Figura~\ref{fig:f5}): el comportamiento convergente descrito por \textcite{burgess1995cfengine} y \textcite{couch2003convergence}.
+  \item \textbf{Entrega Zero-Touch.} WP-CLI dentro del grafo de Puppet elimina el último paso manual del CMS: el primer acceso ya muestra el portal y el primer artículo.
+  \item \textbf{Portabilidad.} Una única receta aprovisiona con la misma fiabilidad una VM local (evaluación) y un contenedor en la nube (desarrollo).
+\end{enumerate}
+
+\textbf{Mejoras propuestas para un entorno productivo de FinTech Solutions:}
+\begin{itemize}
+  \item Secretos fuera del código: Hiera + \texttt{hiera-eyaml} \parencite{hiera_eyaml} o Vault para credenciales y claves \texttt{SALT} generadas por entorno, eliminando el \emph{smell} de secreto embebido \parencite{rahman2019sins}.
+  \item Sustituir el contenido \emph{inline} por las plantillas ERB ya presentes en \texttt{puppet/templates/} (\texttt{wp-config.php.erb}, \texttt{vhost.conf.erb}).
+  \item Usar módulos oficiales de Puppet Forge (\texttt{puppetlabs-apache}, \texttt{puppetlabs-mysql}) en lugar de \texttt{exec} donde exista un tipo nativo, reduciendo los \emph{configuration smells} de implementación \parencite{sharma2016smells}.
+  \item Integración continua con \texttt{puppet parser validate}, \texttt{puppet-lint}, pruebas de idempotencia (doble ejecución sin cambios; \cite{hummer2013idempotence}) y \texttt{test-rubric.sh} en cada \emph{pull request} \parencite{humble2010cd}.
+\end{itemize}
+
+La solución cumple la rúbrica (10/10) y entrega a \textbf{FinTech Solutions, S.A.} una base reproducible, auditable y versionada para su futura plataforma.

@@ -1,0 +1,180 @@
+% referencias.bib — Bibliography (APA 7) for Activity 1 report
+% Academic sources verified (authors, venue, pages, DOI) on 2026-11-28.
+
+% ---------- Infrastructure as Code & DevOps (books) ----------
+@book{morris2020iac,
+  author    = {Morris, Kief},
+  title     = {Infrastructure as Code: Dynamic Systems for the Cloud Age},
+  edition   = {2},
+  publisher = {O'Reilly Media},
+  year      = {2020}
+}
+@book{humble2010cd,
+  author    = {Humble, Jez and Farley, David},
+  title     = {Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation},
+  publisher = {Addison-Wesley},
+  year      = {2010}
+}
+@book{kim2016devops,
+  author    = {Kim, Gene and Humble, Jez and Debois, Patrick and Willis, John},
+  title     = {The DevOps Handbook: How to Create World-Class Agility, Reliability, and Security in Technology Organizations},
+  publisher = {IT Revolution Press},
+  year      = {2016}
+}
+@book{rhett2016puppet,
+  author    = {Rhett, Jo},
+  title     = {Learning Puppet 4: A Guide to Configuration Management and Automation},
+  publisher = {O'Reilly Media},
+  year      = {2016}
+}
+@book{hashimoto2013vagrant,
+  author    = {Hashimoto, Mitchell},
+  title     = {Vagrant: Up and Running},
+  publisher = {O'Reilly Media},
+  year      = {2013}
+}
+@book{gamma1994patterns,
+  author    = {Gamma, Erich and Helm, Richard and Johnson, Ralph and Vlissides, John},
+  title     = {Design Patterns: Elements of Reusable Object-Oriented Software},
+  publisher = {Addison-Wesley},
+  year      = {1994}
+}
+
+% ---------- Configuration management theory ----------
+@article{burgess1995cfengine,
+  author  = {Burgess, Mark},
+  title   = {Cfengine: A site configuration engine},
+  journal = {USENIX Computing Systems},
+  volume  = {8},
+  number  = {3},
+  year    = {1995}
+}
+@inproceedings{couch2003convergence,
+  author    = {Couch, Alva L. and Sun, Yizhan},
+  title     = {On the algebraic structure of convergence},
+  booktitle = {Self-Managing Distributed Systems: 14th IFIP/IEEE International Workshop on Distributed Systems: Operations and Management (DSOM 2003)},
+  editor    = {Brunner, Marcus and Keller, Alexander},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {2867},
+  pages     = {28--40},
+  publisher = {Springer},
+  year      = {2003}
+}
+@article{spinellis2012install,
+  author  = {Spinellis, Diomidis},
+  title   = {Don't install software by hand},
+  journal = {IEEE Software},
+  volume  = {29},
+  number  = {4},
+  pages   = {86--87},
+  year    = {2012},
+  doi     = {10.1109/MS.2012.85}
+}
+@article{kahn1962topological,
+  author  = {Kahn, Arthur B.},
+  title   = {Topological sorting of large networks},
+  journal = {Communications of the ACM},
+  volume  = {5},
+  number  = {11},
+  pages   = {558--562},
+  year    = {1962},
+  doi     = {10.1145/368996.369025}
+}
+
+% ---------- IaC research: idempotence, quality, security ----------
+@inproceedings{hummer2013idempotence,
+  author    = {Hummer, Waldemar and Rosenberg, Florian and Oliveira, F{\'a}bio and Eilam, Tamar},
+  title     = {Testing idempotence for infrastructure as code},
+  booktitle = {Middleware 2013},
+  editor    = {Eyers, David and Schwan, Karsten},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {8275},
+  pages     = {368--388},
+  publisher = {Springer},
+  year      = {2013},
+  doi       = {10.1007/978-3-642-45065-5_19}
+}
+@inproceedings{shambaugh2016rehearsal,
+  author    = {Shambaugh, Rian and Weiss, Aaron and Guha, Arjun},
+  title     = {Rehearsal: A configuration verification tool for Puppet},
+  booktitle = {Proceedings of the 37th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI '16)},
+  pages     = {416--430},
+  publisher = {ACM},
+  year      = {2016},
+  doi       = {10.1145/2908080.2908083}
+}
+@inproceedings{sharma2016smells,
+  author    = {Sharma, Tushar and Fragkoulis, Marios and Spinellis, Diomidis},
+  title     = {Does your configuration code smell?},
+  booktitle = {Proceedings of the 13th International Conference on Mining Software Repositories (MSR '16)},
+  pages     = {189--200},
+  publisher = {ACM},
+  year      = {2016},
+  doi       = {10.1145/2901739.2901761}
+}
+@article{rahman2019mapping,
+  author  = {Rahman, Akond and Mahdavi-Hezaveh, Rezvan and Williams, Laurie},
+  title   = {A systematic mapping study of infrastructure as code research},
+  journal = {Information and Software Technology},
+  volume  = {108},
+  pages   = {65--77},
+  year    = {2019},
+  doi     = {10.1016/j.infsof.2018.12.004}
+}
+@inproceedings{rahman2019sins,
+  author    = {Rahman, Akond and Parnin, Chris and Williams, Laurie},
+  title     = {The seven sins: Security smells in infrastructure as code scripts},
+  booktitle = {Proceedings of the 41st International Conference on Software Engineering (ICSE '19)},
+  pages     = {164--175},
+  publisher = {IEEE},
+  year      = {2019},
+  doi       = {10.1109/ICSE.2019.00033}
+}
+
+% ---------- Official documentation ----------
+@online{puppet_relationships,
+  author  = {{Puppet}},
+  title   = {Relationships and ordering},
+  url     = {https://help.puppet.com/core/current/Content/PuppetCore/lang_relationships.htm},
+  urldate = {2026-11-28}
+}
+@online{wpcli_core_install,
+  author  = {{WordPress.org}},
+  title   = {wp core install},
+  subtitle= {WP-CLI Commands},
+  url     = {https://developer.wordpress.org/cli/commands/core/install/},
+  urldate = {2026-11-28}
+}
+@online{vagrant_forwarded,
+  author  = {{HashiCorp}},
+  title   = {Forwarded ports},
+  subtitle= {Vagrant Documentation},
+  url     = {https://developer.hashicorp.com/vagrant/docs/networking/forwarded_ports},
+  urldate = {2026-11-28}
+}
+@online{vagrant_private,
+  author  = {{HashiCorp}},
+  title   = {Private networks},
+  subtitle= {Vagrant Documentation},
+  url     = {https://developer.hashicorp.com/vagrant/docs/networking/private_network},
+  urldate = {2026-11-28}
+}
+@online{github_codespaces_ports,
+  author  = {{GitHub}},
+  title   = {Forwarding ports in your codespace},
+  subtitle= {GitHub Docs},
+  url     = {https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace},
+  urldate = {2026-11-28}
+}
+@online{hiera_eyaml,
+  author  = {{Vox Pupuli}},
+  title   = {hiera-eyaml: A backend for Hiera providing encrypted values},
+  url     = {https://github.com/voxpupuli/hiera-eyaml},
+  urldate = {2026-11-28}
+}
+@online{brown_c4,
+  author  = {Brown, Simon},
+  title   = {The C4 model for visualising software architecture},
+  url     = {https://c4model.com},
+  urldate = {2026-11-28}
+}
