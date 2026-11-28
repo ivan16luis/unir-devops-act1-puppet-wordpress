@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Script de Despliegue Local con Vagrant + Puppet (Entorno Oficial UNIR)
+# Script de Despliegue Local con Vagrant + Puppet (Entorno Oficial)
 # ==============================================================================
 set -euo pipefail
 
@@ -29,8 +29,16 @@ vagrant up --provision
 
 echo ""
 echo "🎉 ¡Aprovisionamiento completado con éxito!"
-echo "🌐 URL Local: http://localhost:8080"
-echo "🌐 IP Privada VM: http://192.168.56.10"
+echo "🌐 URL Principal (Host): http://localhost:8080"
+
+# Obtener dinámicamente las IPs asignadas a la máquina virtual
+VM_IPS=$(vagrant ssh -c "hostname -I" 2>/dev/null | tr -d '\r' || echo "")
+if [ -n "${VM_IPS}" ]; then
+  DHCP_IP=$(echo "${VM_IPS}" | awk '{print $2}')
+  if [ -n "${DHCP_IP}" ]; then
+    echo "🌐 IP Dinámica Asignada por VirtualBox (DHCP): http://${DHCP_IP}"
+  fi
+fi
 echo ""
 
 # 3. Ejecutar test automático de la rúbrica

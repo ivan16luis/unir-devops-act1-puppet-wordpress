@@ -14,11 +14,11 @@ Vagrant.configure("2") do |config|
   config.vm.hostname = "wp-server.fintech.local"
 
   # Configuración de Red
-  # 1. Red privada (Host-Only) accesible directamente por IP
-  config.vm.network "private_network", ip: "192.168.56.10"
-
-  # 2. Reenvío de puertos para acceso desde http://localhost:8080
+  # 1. Reenvío de puertos universal: acceso desde http://localhost:8080 (independiente del PC o red)
   config.vm.network "forwarded_port", guest: 80, host: 8080, auto_correct: true
+
+  # 2. Red privada mediante DHCP: asigna una IP automática válida en el rango de VirtualBox de cada PC
+  config.vm.network "private_network", type: "dhcp"
 
   # Ajustes de Recursos del Hipervisor (VirtualBox)
   config.vm.provider "virtualbox" do |vb|
@@ -47,4 +47,16 @@ Vagrant.configure("2") do |config|
     puppet.manifest_file  = "site.pp"
     puppet.options = ["--verbose"]
   end
+
+  # Fase 3: Mostrar resumen de conectividad con IP dinámica
+  config.vm.provision "shell", run: "always", inline: <<-SHELL
+    VM_IP=$(hostname -I | awk '{print $2}')
+    echo "============================================================"
+    echo " 🎉 Aprovisionamiento de WordPress con Puppet finalizado"
+    echo " 🌐 Acceso Universal (Host): http://localhost:8080"
+    if [ -n "$VM_IP" ]; then
+      echo " 🌐 Acceso por IP Privada (DHCP): http://${VM_IP}"
+    fi
+    echo "============================================================"
+  SHELL
 end

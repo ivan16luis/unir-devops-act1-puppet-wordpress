@@ -1,0 +1,23 @@
+{
+  "name": "UNIR DevOps - WordPress & Puppet",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "forwardPorts": [80, 8080],
+  "portsAttributes": {
+    "80": {
+      "label": "WordPress Web (Apache)",
+      "onAutoForward": "openBrowser"
+    },
+    "8080": {
+      "label": "Vagrant Alternative Forwarded Port",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "puppet.puppet-vscode",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  }
+}

@@ -12,11 +12,12 @@ Repositorio de Infraestructura como Código (IaC) para la automatización comple
 ## 🚀 Arquitectura Dual de Despliegue
 
 Este proyecto está diseñado para funcionar de manera **idéntica y determinista** en dos entornos:
-1. **Local (Entorno Oficial UNIR):** Mediante `Vagrant` + `VirtualBox`.
-2. **Cloud / Standalone:** En cualquier máquina Ubuntu/Debian en la nube gratuita (GitHub Codespaces, Oracle Cloud Always Free, AWS EC2, GCP).
+1. **Local (Entorno Oficial):** Mediante `Vagrant` + `VirtualBox`.
+2. **Nube Gratuita (GitHub Codespaces):** Entorno 100% gratuito directamente en el navegador con GitHub Codespaces (incluye 120 core-horas/mes gratis para cualquier cuenta de GitHub, sin requerir tarjeta de crédito).
 
 ```
 unir-devops-act1-puppet-wordpress/
+├── .devcontainer/                # Configuración nativa para 1-clic en GitHub Codespaces
 ├── Vagrantfile                   # Configuración de VM (Ubuntu 22.04 LTS) y aprovisionador Puppet
 ├── puppet/
 │   ├── manifests/
@@ -26,9 +27,8 @@ unir-devops-act1-puppet-wordpress/
 │       └── wp-config.php.erb     # Configuración dinámica de WordPress
 ├── scripts/
 │   ├── deploy-local.sh           # Despliegue automatizado local (Vagrant)
-│   ├── deploy-cloud.sh           # Despliegue automatizado en la nube (Puppet standalone)
-│   ├── test-rubric.sh            # Validador automático de la rúbrica (10/10)
-│   └── expose-tunnel.sh          # Generador de URL pública HTTPS temporal (Cloudflare)
+│   ├── deploy-cloud.sh           # Despliegue automatizado en GitHub Codespaces
+│   └── test-rubric.sh            # Validador automático de la rúbrica (10/10)
 ├── docs/
 │   └── informe_actividad1.md     # Plantilla de informe oficial de la UNIR
 └── README.md
@@ -42,14 +42,14 @@ unir-devops-act1-puppet-wordpress/
 * [Vagrant](https://www.vagrantup.com/downloads) (>= 2.2)
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads) (>= 6.1 o 7.0)
 
-### Para Despliegue Cloud (GitHub Codespaces / VPS):
-* Una instancia con Ubuntu 20.04 o 22.04 LTS con permisos `sudo`.
+### Para Despliegue en la Nube (GitHub Codespaces):
+* Cuenta estándar gratuita de GitHub (incluye 120 horas mensuales de cómputo y 15 GB de almacenamiento sin coste ni tarjeta).
 
 ---
 
 ## 💻 Instrucciones de Uso
 
-### Opción A: Despliegue Local (Oficial para la entrega)
+### Opción A: Despliegue Local (Oficial)
 
 1. **Iniciar la máquina virtual y aprovisionar:**
    ```bash
@@ -59,8 +59,8 @@ unir-devops-act1-puppet-wordpress/
    ```
 
 2. **Acceder a la aplicación:**
-   * **URL Reenviada:** [http://localhost:8080](http://localhost:8080)
-   * **IP Privada de la VM:** [http://192.168.56.10](http://192.168.56.10)
+   * **URL Universal (Recomendada):** [http://localhost:8080](http://localhost:8080) *(funciona en cualquier PC mediante reenvío de puertos).*
+   * **IP Dinámica de la VM (DHCP):** La IP asignada por VirtualBox se mostrará automáticamente al finalizar `vagrant up` (o ejecutando `vagrant ssh -c "hostname -I"`). Al usar DHCP, se evitan conflictos de subred entre diferentes ordenadores.
 
 3. **Ejecutar test automático de la rúbrica:**
    ```bash
@@ -75,25 +75,16 @@ unir-devops-act1-puppet-wordpress/
 
 ---
 
-### Opción B: Despliegue en la Nube (GitHub Codespaces / Oracle Cloud / AWS)
+### Opción B: Despliegue Gratuito en la Nube (GitHub Codespaces)
 
-1. En tu terminal en la nube, clona el repositorio o abre en Codespaces:
-2. Ejecuta el script de aprovisionamiento directo:
+1. Sube este repositorio a tu cuenta de GitHub.
+2. En la página de tu repositorio, haz clic en el botón verde **`Code`** > pestaña **`Codespaces`** > **`Create codespace on main`**.
+3. Una vez abierto el terminal en tu navegador, ejecuta:
    ```bash
    ./scripts/deploy-cloud.sh
    ```
-3. El script instalará Puppet, compilará los manifiestos, configurará Apache, MariaDB, PHP, descargará WordPress, inicializará el blog y ejecutará la validación.
-4. Accede a través de la URL que te asigne Codespaces o la IP pública de tu VPS.
-
----
-
-### Opción C: Exponer tu servidor local a Internet con URL Pública (Opcional para el Informe)
-
-Si quieres incluir en tu informe un enlace público accesible desde cualquier dispositivo:
-```bash
-./scripts/expose-tunnel.sh 8080
-```
-Obtendrás una URL segura HTTPS gratuita (ej. `https://xxx-xxx.trycloudflare.com`).
+4. El script instalará Puppet standalone, aplicará los manifiestos, configurará Apache, MariaDB, PHP y WordPress, autoinstalará el blog y ejecutará las pruebas.
+5. GitHub Codespaces detectará automáticamente el puerto **`80`** y mostrará una notificación emergente para **abrir en el navegador** con una URL HTTPS pública directa.
 
 ---
 
@@ -105,12 +96,3 @@ Obtendrás una URL segura HTTPS gratuita (ej. `https://xxx-xxx.trycloudflare.com
 | **Criterio 2: WordPress instalado** | 3.0 (30%) | Instalación de MariaDB, PHP y librerías, descarga del core oficial y archivo `wp-config.php`. |
 | **Criterio 3: Configuración inicial completa** | 2.0 (20%) | **WP-CLI** crea las tablas, las opciones del sitio y publica el primer blog automáticamente sin pantalla de instalación. |
 
----
-
-## 📦 Generación del ZIP para la Entrega en UNIR
-
-Según las pautas de la actividad, la entrega consiste en un archivo ZIP con los ficheros de las prácticas y el informe PDF. Para empaquetar los archivos requeridos:
-
-```bash
-zip -r entrega_mudevops04_act1.zip Vagrantfile puppet/ docs/informe_actividad1.pdf
-```

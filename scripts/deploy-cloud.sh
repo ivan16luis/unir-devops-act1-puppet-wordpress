@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Script de Despliegue en la Nube / Entorno Standalone (GitHub Codespaces, OCI, AWS)
+# Script de Despliegue en la Nube (GitHub Codespaces - 100% Gratuito)
 # ==============================================================================
 set -euo pipefail
 
@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 echo "============================================================"
-echo " [UNIR DevOps] Despliegue Cloud / Standalone con Puppet"
+echo " [UNIR DevOps] Despliegue en GitHub Codespaces (Puppet)"
 echo "============================================================"
 
 cd "${ROOT_DIR}"

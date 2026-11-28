@@ -11,9 +11,10 @@
 ehthumbs.db
 Thumbs.db
 
-# Cloudflared temp binary
-cloudflared
-cloudflared.log
-
 # Temporary test outputs
 *.tmp
+
+# Informes y documentos privados de la actividad
+docs/informe_actividad1.md
+docs/informe_actividad1.html
+docs/informe_actividad1.pdf
