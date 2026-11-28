@@ -32,12 +32,9 @@ unir-devops-act1-puppet-wordpress/
 │   └── test-rubric.sh            # Validador automático de la rúbrica (10/10)
 ├── docs/
 │   ├── informe_actividad1.pdf    # Informe final de la actividad (entregable)
-│   ├── capturas/                 # Capturas reales: despliegue en Codespaces y portal
-│   └── informe/                  # Fuente LaTeX reproducible del informe
-│       ├── main.tex · Makefile · referencias.bib (APA 7)
-│       ├── preamble/             # Estilo UNIR, cards de código, iconos tecnológicos
-│       ├── sections/             # Contenido por secciones
-│       └── diagramas/            # Diagramas TikZ con logos oficiales (.tex + .pdf)
+│   └── capturas/
+│       ├── deploy_cloud.png      # Despliegue en Codespaces + validación 10/10
+│       └── wordpress_fullpage.png # Portal FinTech Solutions en servicio
 └── README.md
 ```
 
@@ -107,12 +104,4 @@ unir-devops-act1-puppet-wordpress/
 
 ## 📄 Informe de la Actividad
 
-El informe final está en [`docs/informe_actividad1.pdf`](docs/informe_actividad1.pdf). Se genera con LuaLaTeX a partir de `docs/informe/`. Los fragmentos de código se leen directamente de los ficheros del repositorio, con las credenciales enmascaradas:
-
-```bash
-cd docs/informe
-make        # compila diagramas + informe y ejecuta las verificaciones (make check)
-```
-
-Requisitos: TeX Live 2025 (`lualatex`, `biber`, `latexmk`) y `poppler` (`pdfinfo`, `pdftotext`, `pdffonts`).
-
+El informe final de la actividad está disponible en [`docs/informe_actividad1.pdf`](docs/informe_actividad1.pdf). Incluye la arquitectura, el grafo de dependencias de Puppet, la validación empírica con `test-rubric.sh` y las referencias bibliográficas (APA 7).
