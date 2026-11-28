@@ -214,3 +214,11 @@ exec { 'wp-update-tagline':
   require     => Exec['wp-core-install'],
   environment => ['HOME=/root'],
 }
+
+# Personalización estética de la portada corporativa de FinTech Solutions
+exec { 'wp-customize-homepage':
+  command     => "/usr/bin/test -f /workspaces/unir-devops-act1-puppet-wordpress/scripts/customize-portal.sh && /bin/bash /workspaces/unir-devops-act1-puppet-wordpress/scripts/customize-portal.sh ${wp_root} || /usr/bin/test -f /vagrant/scripts/customize-portal.sh && /bin/bash /vagrant/scripts/customize-portal.sh ${wp_root} || true",
+  unless      => "/usr/local/bin/wp post list --path=${wp_root} --post_type=page --field=post_title --allow-root | /bin/grep -q \"Inicio - FinTech Solutions\"",
+  require     => [Exec['wp-create-first-post'], Exec['wp-update-tagline']],
+  environment => ['HOME=/root'],
+}

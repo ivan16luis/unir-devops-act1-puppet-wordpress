@@ -36,6 +36,11 @@ echo "✅ Puppet versión: $(puppet --version)"
 echo "🚀 Aplicando manifiesto 'puppet/manifests/site.pp'..."
 $SUDO puppet apply --verbose puppet/manifests/site.pp
 
+# 2.1 Aplicar diseño de portada corporativa personalizada
+if [ -f "${SCRIPT_DIR}/customize-portal.sh" ]; then
+  $SUDO bash "${SCRIPT_DIR}/customize-portal.sh" "/var/www/html"
+fi
+
 echo ""
 echo "🎉 ¡Despliegue con Puppet completado exitosamente!"
 echo ""
