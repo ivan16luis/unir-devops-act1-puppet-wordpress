@@ -26,10 +26,12 @@ unir-devops-act1-puppet-wordpress/
 │       ├── vhost.conf.erb        # Configuración VirtualHost Apache
 │       └── wp-config.php.erb     # Configuración dinámica de WordPress
 ├── scripts/
+│   ├── customize-portal.sh       # Personalización de la portada corporativa FinTech
 │   ├── deploy-local.sh           # Despliegue automatizado local (Vagrant)
 │   ├── deploy-cloud.sh           # Despliegue automatizado en GitHub Codespaces
 │   └── test-rubric.sh            # Validador automático de la rúbrica (10/10)
 ├── docs/
+│   ├── capturas/                 # Evidencias visuales de despliegue
 │   └── informe_actividad1.md     # Plantilla de informe oficial de la UNIR
 └── README.md
 ```

@@ -13,15 +13,3 @@ Thumbs.db
 
 # Temporary test outputs
 *.tmp
-
-# Informes y documentos privados de la actividad
-docs/informe_actividad1.md
-docs/informe_actividad1.html
-docs/informe_actividad1.pdf
-docs/Informe_MUDEVOPS04_Actividad1_LuisEspin.*
-docs/capturas/
-
-# Node dependencies
-node_modules/
-package-lock.json
-package.json
