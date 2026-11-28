@@ -25,9 +25,12 @@ for i in {1..15}; do
   sleep 2
 done
 
-# Obtener respuesta HTTP y contenido
+# Obtener respuesta HTTP y volcar contenido a un archivo temporal
 HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${TARGET_URL}" || echo "000")
-PAGE_CONTENT=$(curl -sL "${TARGET_URL}" || echo "")
+
+TMP_HTML=$(mktemp /tmp/wp_test_XXXXXX.html)
+trap 'rm -f "${TMP_HTML}"' EXIT
+curl -sL "${TARGET_URL}" -o "${TMP_HTML}" 2>/dev/null || true
 
 echo ""
 echo "------------------------------------------------------------"
@@ -50,7 +53,7 @@ fi
 # Criterio 2: Aplicación WordPress instalada y respondiendo (3 puntos / 30%)
 # ------------------------------------------------------------------------------
 echo -n "[Criterio 2 - 30%] WordPress instalado y respondiendo: "
-if echo "${PAGE_CONTENT}" | grep -qiE "wp-content|wp-includes|wordpress"; then
+if grep -qiE "wp-content|wp-includes|wordpress" "${TMP_HTML}"; then
   echo "✅ SUPERADO (+3.0 pts)"
   echo "   -> Estructura y assets del CMS WordPress identificados en el DOM."
   SCORE=$((SCORE + 3))
@@ -66,12 +69,12 @@ IS_NOT_INSTALLER=false
 HAS_BLOG_CONTENT=false
 
 # Verificar que NO nos manda a la pantalla de instalación
-if ! echo "${PAGE_CONTENT}" | grep -qi "wp-admin/install.php"; then
+if ! grep -qi "wp-admin/install.php" "${TMP_HTML}"; then
   IS_NOT_INSTALLER=true
 fi
 
 # Verificar presencia del título o post inicial
-if echo "${PAGE_CONTENT}" | grep -qiE "FinTech Solutions|Primer Blog|TechOps Solutions|Hello world"; then
+if grep -qiE "FinTech Solutions|Primer Blog|TechOps Solutions|Hello world" "${TMP_HTML}"; then
   HAS_BLOG_CONTENT=true
 fi
 
